@@ -1,13 +1,9 @@
-
-CONNECTIQUE ET CABLES (A AJOUTER DANS COMPOSANTS)
-- Cable(s) USB pour l'ecran tactile 5 pouces :
-  * 1x cable USB (alimentation / tactile selon le module 5" paysage)
-  * 1x cable video / adaptateur adapte au module 5" (ou cable coude pour passer sans forcer)
-- Cables d'alimentation ("jus") batterie -> convertisseur -> Raspberry Pi 4 :
-  * 1x cable USB-C (sortie batterie externe 20 000 mAh vers l'entree du convertisseur)
-  * 1x cable / faisceau d'alimentation court et de bonne section (sortie 5V du convertisseur vers l'alimentation du Raspberry Pi 4)
-- Autres liaisons internes / externes :
-  * 1x cable USB 3.0 (SSD NVMe 256 Go + adaptateur -> Raspberry Pi 4)
-  * 1x cable clavier compact 65% AZERTY
-  * 1x alimentation / branchement du ventilateur 5V
-- Conseil montage : preferer des connecteurs coudes a 90 degres et verifier que les cables ne tirent pas sur le trou de la base ni sur la decoupe de la trappe "Lucas PC".
+CONNECTIQUE ET CABLES (INTERNE & EXTERNE)
+- Cable alimentation Batterie -> Convertisseur -> Raspberry Pi 4 : cable USB-C court (ou liaison 5V / GND adaptee) pour alimenter le Raspberry Pi 4 Model B (8 Go) sans tirage excessif.
+- Cable USB ecran tactile 5 pouces : cable USB-C / micro-USB (selon le modele d'ecran) pour l'alimentation et le tactile, passe par la decoupe de la trappe "Lucas PC" ou l'exterieur.
+- Cable video ecran 5 pouces : cable HDMI / micro-HDMI coude (a plat pour limiter les contraintes dans la charniere).
+- Cable SSD NVMe 256 Go : adaptateur / cable USB 3.0 court vers la zone droite.
+- Cable clavier 65% AZERTY : cable USB-C coude (ou liaison sans fil selon le modele).
+- Liens utiles / references :
+  * Alimentation / cable officiel USB-C Raspberry Pi 4 (MonRaspberry) : https://monraspberry.com/produit/alimentation-raspberry-pi-15-3w-usb-c/
+  * Adaptateur / alimentation USB-C Raspberry Pi 4 (Pearl) : https://www.pearl.fr/article/KT9600/adaptateur-raspberry-pi-4-usb-c-5-1-v-3a-blanc
