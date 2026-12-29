@@ -1,0 +1,50 @@
+TUTORIEL - LUCAS PC (PC PORTABLE DIY WINDOWS 11 ARM64 / WoR)
+Depot : clempjdm-prog/lucas-pc-VOTRE-PC
+Version 3D : OpenSCAD v6.8 (PETG)
+
+AVERTISSEMENT SECURITE (A LIRE EN PREMIER)
+- Usage interieur / sec uniquement.
+- NE PAS utiliser en exterieur sous la pluie, la neige ou une forte humidite.
+- Le boitier en PETG comporte des ouvertures (aeration, ports, trou cote Raspberry Pi 4 et passage de cable sur la trappe "Lucas PC") qui ne sont pas etanches : risque de court-circuit sur la carte, la batterie ou l'ecran.
+- Batterie externe USB-C : utiliser un modele fiable avec protections thermiques et ne pas enfermer un chargeur qui chauffe excessivement.
+
+1. MATERIEL NECESSAIRE
+- 1x Raspberry Pi 4 Model B (8 Go)
+- 1x SSD NVMe 256 Go + adaptateur USB 3.0
+- 1x Ecran tactile 5 pouces (orientation paysage) + cables adaptateurs
+- 1x Clavier compact 65% AZERTY
+- 1x Batterie externe 20 000 mAh USB-C
+- 1x Ventilateur 5V
+- Filament PETG (pour le chassis et la tige de charniere)
+- Visserie : 4 vis (environ M2.5 ou M3, avec inserts laiton optionnels) pour la trappe "Lucas PC" + vis de fixation du Raspberry Pi 4
+
+2. IMPRESSION 3D (OPENSCAD v6.8)
+Ouvrir le fichier OpenSCAD v6.8 et exporter chaque piece en STL en changeant la variable PART :
+- PART = "base"       -> Chassis inferieur (compartiments Pi 4, batterie, SSD, plots, trou cable exterieur cote Pi 4)
+- PART = "lid"        -> Capot ecran 5 pouces avec feuillure et 4 trous pour la trappe arriere
+- PART = "back_cover" -> Trappe amovible "Lucas PC" a 4 vis + decoupe cable (COVER_CABLE_SHAPE = "rect" ou "triangle")
+- PART = "hinge_pin"  -> Tige de charniere PETG (a imprimer a plat sur le plateau)
+- PART = "assembly"   -> Vue d'ensemble (uniquement pour verification, pas pour export final)
+
+Conseils d'impression PETG :
+- Verifier en apercu (F5) que la decoupe de cable sur back_cover ne touche ni le cadre "Lucas PC" ni les 4 vis de coin (ajuster COVER_CABLE_X_OFF et COVER_CABLE_Y_OFF si besoin).
+- Si tu poses des inserts laiton dans le capot, adapter COVER_SCREW_R et ne pas serrer les vis comme un bourrin pour ne pas fendre le PETG.
+
+3. MONTAGE MECANIQUE
+1. Preparer la base : poser les plots/vis du Raspberry Pi 4, installer le ventilateur 5V et verifier l'alignement des ports sur les decoupes.
+2. Ranger les compartiments : Raspberry Pi 4 a gauche, batterie externe 20 000 mAh au centre, SSD NVMe 256 Go a droite.
+3. Poser le clavier 65% AZERTY sur les rebords/appuis prevus sans coincer les cables.
+4. Assembler la charniere : aligner les oreilles de base et du capot, glisser hinge_pin (tige libre, non collee).
+5. Passer les cables : faire sortir/passer le cable cote Raspberry Pi 4 par l'ouverture de la base, puis le guider vers l'ecran en utilisant la decoupe prevue sur la trappe "Lucas PC".
+6. Fermer la trappe arriere : emboiter back_cover et fixer avec les 4 vis dans les coins.
+
+4. INSTALLATION LOGICIELLE (WINDOWS 11 ARM64 - WoR)
+1. Preparer le SSD NVMe 256 Go et le support de demarrage selon la documentation officielle Windows on Raspberry (WoR) / UEFI adapte au Pi 4.
+2. Brancher l'ecran 5 pouces, le clavier AZERTY et l'alimentation USB-C stable.
+3. Installer Windows 11 ARM64, puis installer les pilotes reseau, affichage et audio recommandes pour la carte.
+4. Verifier les temperatures en charge (ventilateur 5V actif) avant de refermer definitivement.
+
+5. DEPANNAGE RAPIDE
+- Pas d'affichage au demarrage : verifier l'alimentation USB-C, le cable ecran et l'orientation paysage.
+- Trappe "Lucas PC" qui force : controler COVER_GAP et le jeu autour des 4 vis.
+- Cable trop court ou trop serre : passer sur COVER_CABLE_SHAPE = "triangle" ou elargir legerement COVER_CABLE_W / COVER_CABLE_H.
