@@ -1,0 +1,8 @@
+## 2. Stockage (SSD NVMe 256 Go)
+
+- **Nom :** SSD M.2 NVMe 256 Go + Adaptateur boîtier M.2 NVMe vers USB 3.0
+- **Description :** Le Raspberry Pi 4 ne possède pas de port M.2 interne ; il faut donc un adaptateur USB 3.0 (chipset Realtek RTL9210B recommandé) pour brancher le SSD NVMe de 256 Go sur l'un des ports USB 3.0 bleus et démarrer le système dessus.
+- **Où l'acheter :**
+  - [Cdiscount – Adaptateurs SSD M.2 NVMe vers USB 3.0](https://www.cdiscount.com/informatique/r-adaptateur+ssd+m2+nvme+vers+usb.html)
+  - [E.Leclerc – Adaptateur clé/boîtier USB 3.0 pour SSD M.2 NVMe (Kalea-Informatique)](https://www.e.leclerc/fp/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata-3760306791565)
+  - [Kalea-Informatique – Adaptateur USB 3.0 M.2 NVMe](https://www.kalea-informatique.com/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata.htm)
