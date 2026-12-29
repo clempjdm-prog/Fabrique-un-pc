@@ -6,6 +6,7 @@
 
 > Choisis la pièce à exporter en STL via la variable `PART` : `"assembly"`, `"base"`, `"lid"` ou `"hinge_pin"`.
 
+```openscad
 // ============================================================================
 // Projet : lucas-pc-VOTRE-PC (GitHub: clempjdm-prog/lucas-pc-VOTRE-PC)
 // Piece  : Chassis PC portable DIY - v3 (capot ferme + Lucas PC arriere + base profonde)
