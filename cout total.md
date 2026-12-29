@@ -1,34 +1,16 @@
-## 💰 Budget estimé (Coût moyen du projet)
+## Budget estimé (Lucas PC - v6.8)
 
-> ⚠️ **Avertissement sur les prix :** Les prix indiqués ci-dessous sont des **moyennes constatées** à titre indicatif. Ils peuvent varier en fonction des périodes (promotions, soldes, rupture de stock, inflation), des marques choisies et des sites marchands.
+> **Note :** Les prix ci-dessous sont des fourchettes indicatives en euros (hors frais de port éventuels ou promotions) et varient selon l'état (neuf ou occasion).
 
-### 1. Composants électroniques & accessoires
-
-| Élément | Détail | Prix moyen estimé |
+| Poste / Composant | Détail / Amélioration | Estimation (€) |
 | :--- | :--- | :---: |
-| **Carte mère / CPU / RAM** | Raspberry Pi 4 Modèle B (8 Go RAM) | ~198 € |
-| **Stockage** | SSD M.2 NVMe 256 Go | ~30 € |
-| **Adaptateur stockage** | Boîtier/adaptateur M.2 NVMe vers USB 3.0 | ~20 € |
-| **Écran** | Écran LCD IPS tactile 5 pouces (paysage) | ~45 € |
-| **Clavier** | Clavier compact 65 % AZERTY (filaire) | ~35 € |
-| **Batterie externe** | Power Bank 20 000 mAh USB-C (5V/3A) | ~35 € |
-| **Refroidissement** | Ventilateur 5V + dissipateurs thermiques | ~10 € |
-| **Câbles** | Micro-HDMI vers HDMI, câbles USB-A/USB-C (lot) | ~25 € |
-| **Connectique** | Intégrée au Raspberry Pi 4 | 0 € |
-| **Matériau châssis** | 1 bobine de filament PETG (1 kg) | ~20 € |
-| **Sous-total (sans imprimante 3D)** | *Si vous avez déjà une imprimante 3D* | **~418 €** |
-
-### 2. Équipement (si vous partez de zéro)
-
-| Équipement | Modèle recommandé | Prix moyen estimé |
-| :--- | :--- | :---: |
-| **Imprimante 3D** | Bambu Lab A1 Mini ou Creality Ender 3 V3 SE | ~195 € |
-
----
-
-### 🧾 Prix total estimé
-
-* **Si vous avez déjà une imprimante 3D :** **~418 €**
-* **Si vous n'avez rien du tout (avec l'achat de l'imprimante 3D) :** **~613 €**
-
-*(Astuce : si vous achetez un Starter Kit Raspberry Pi 4 ou si vous récupérez certains câbles chez vous, le prix total peut légèrement baisser.)*
+| **Raspberry Pi 4 Model B (8 Go)** | Carte principale (projet WoR / Windows 11 ARM64) | 120 – 180 € |
+| **Batterie externe 20 000 mAh USB-C** | Autonomie compartiment central | 25 – 70 € |
+| **Écran tactile 5" (paysage)** | Affichage + tactile (passage via trappe `Lucas PC` v6.8) | 40 – 65 € |
+| **SSD NVMe 256 Go + adaptateur USB 3.0** | Stockage zone droite | 25 – 50 € |
+| **Clavier compact 65% AZERTY** | Posé sur rebords/appuis élargis | 30 – 70 € |
+| **Convertisseur abaisseur DC/DC 5V (buck)** | Régulation / sécurisation de l'alimentation vers le Pi 4 | 3 – 25 € |
+| **Ventilateur 5V** | Refroidissement actif (prévention chauffe) | 5 – 12 € |
+| **Connectique & câbles** | USB-C court, câble USB écran, HDMI/micro-HDMI coudé, USB 3.0 | 10 – 25 € |
+| **Filament PETG + visserie / inserts** | Châssis v6.8 (`base`, `lid`, `back_cover`, `hinge_pin`) + 4 vis trappe | 15 – 30 € |
+| **Total estimé** | **Configuration complète** | **~273 – 547 €** |
