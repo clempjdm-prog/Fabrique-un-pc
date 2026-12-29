@@ -1,8 +1,11 @@
-## 2. Stockage (SSD NVMe 256 Go)
+2. STOCKAGE (SSD NVMe 512 GO INTERNE + SSD 256 GO DE TRANSITION)
 
-- **Nom :** SSD M.2 NVMe 256 Go + Adaptateur boîtier M.2 NVMe vers USB 3.0
-- **Description :** Le Raspberry Pi 4 ne possède pas de port M.2 interne ; il faut donc un adaptateur USB 3.0 (chipset Realtek RTL9210B recommandé) pour brancher le SSD NVMe de 256 Go sur l'un des ports USB 3.0 bleus et démarrer le système dessus.
-- **Où l'acheter :**
-  - [Cdiscount – Adaptateurs SSD M.2 NVMe vers USB 3.0](https://www.cdiscount.com/informatique/r-adaptateur+ssd+m2+nvme+vers+usb.html)
-  - [E.Leclerc – Adaptateur clé/boîtier USB 3.0 pour SSD M.2 NVMe (Kalea-Informatique)](https://www.e.leclerc/fp/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata-3760306791565)
-  - [Kalea-Informatique – Adaptateur USB 3.0 M.2 NVMe](https://www.kalea-informatique.com/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata.htm)
+- Nom : SSD M.2 NVMe 512 Go (interne / montage fixe) + SSD M.2 NVMe 256 Go (installation Windows) + Adaptateur boitier M.2 NVMe vers USB 3.0
+- Description :
+  * SSD NVMe 512 Go (interne) : stockage principal prevu pour Windows 11 ARM64 (WoR) et les donnees. Dans l'idee du montage, il est fixe/integre a l'interieur (a noter : en pratique, un SSD M.2 standard ne se soude pas au fer a souder ; il se fixe via un adaptateur/support/carte d'interface interne ou USB 3.0).
+  * SSD NVMe 256 Go (transition / installation) : le 256 Go n'est plus retenu comme stockage final a la place du 512 Go ; le disque qui a servi a preparer/installer Windows ne sert plus dans le PC final une fois l'installation de Windows correctement terminee (vous pouvez le recycler ou le debrancher).
+  * Adaptateur USB 3.0 : le Raspberry Pi 4 n'ayant pas de port M.2 natif, un adaptateur USB 3.0 (chipset Realtek RTL9210B recommande) reste necessaire pour le branchement/flashage sur un port USB 3.0 bleu.
+- Ou l'acheter :
+  * Cdiscount - Adaptateurs SSD M.2 NVMe vers USB 3.0 : https://www.cdiscount.com/informatique/r-adaptateur+ssd+m2+nvme+vers+usb.html
+  * E.Leclerc - Adaptateur cle/boitier USB 3.0 pour SSD M.2 NVMe (Kalea-Informatique) : https://www.e.leclerc/fp/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata-3760306791565
+  * Kalea-Informatique - Adaptateur USB 3.0 M.2 NVMe : https://www.kalea-informatique.com/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata.htm
