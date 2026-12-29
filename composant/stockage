@@ -1,10 +1,8 @@
-2. STOCKAGE (SSD NVMe 512 GO INTERNE + SSD 256 GO DE TRANSITION)
+2. STOCKAGE (SSD NVMe 512 Go INTEGRE + SSD 256 Go INSTALLATEUR)
 
-- Nom : SSD M.2 NVMe 512 Go (interne / montage fixe) + SSD M.2 NVMe 256 Go (installation Windows) + Adaptateur boitier M.2 NVMe vers USB 3.0
-- Description :
-  * SSD NVMe 512 Go (interne) : stockage principal prevu pour Windows 11 ARM64 (WoR) et les donnees. Dans l'idee du montage, il est fixe/integre a l'interieur (a noter : en pratique, un SSD M.2 standard ne se soude pas au fer a souder ; il se fixe via un adaptateur/support/carte d'interface interne ou USB 3.0).
-  * SSD NVMe 256 Go (transition / installation) : le 256 Go n'est plus retenu comme stockage final a la place du 512 Go ; le disque qui a servi a preparer/installer Windows ne sert plus dans le PC final une fois l'installation de Windows correctement terminee (vous pouvez le recycler ou le debrancher).
-  * Adaptateur USB 3.0 : le Raspberry Pi 4 n'ayant pas de port M.2 natif, un adaptateur USB 3.0 (chipset Realtek RTL9210B recommande) reste necessaire pour le branchement/flashage sur un port USB 3.0 bleu.
+- Nom : SSD M.2 NVMe 512 Go (interne / montage fixe) + SSD M.2 NVMe 256 Go (installateur) + Adaptateur boitier M.2 NVMe vers USB 3.0
+- Description : Le Raspberry Pi 4 n'a pas de port M.2 interne ; il faut donc un adaptateur USB 3.0 (chipset Realtek RTL9210B recommande) pour le brancher sur un port USB 3.0 bleu. Dans cette version, le SSD 256 Go sert uniquement de support d'installation pour Windows 11 ARM64 (WoR) et n'est pas repris dans le PC final une fois l'installation reussie. Le SSD 512 Go est celui qui reste dans la machine (note : un SSD NVMe M.2 standard ne se soude pas directement comme une puce sans PCB/adaptateur prevu pour cela ; en pratique, on le fixe en interne sur son adaptateur/pont USB 3.0 ou module dedie, pas en soudure directe sur la carte).
+- Note : 256 Go = installateur (non repris apres installation) | 512 Go = SSD interne final (mention "a souder" conservée selon ton cahier des charges, avec reserve technique ci-dessus).
 - Ou l'acheter :
   * Cdiscount - Adaptateurs SSD M.2 NVMe vers USB 3.0 : https://www.cdiscount.com/informatique/r-adaptateur+ssd+m2+nvme+vers+usb.html
   * E.Leclerc - Adaptateur cle/boitier USB 3.0 pour SSD M.2 NVMe (Kalea-Informatique) : https://www.e.leclerc/fp/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata-3760306791565
