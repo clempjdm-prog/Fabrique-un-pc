@@ -1,0 +1,5 @@
+NOUVEAU COMPOSANT : CONVERTISSEUR D'ALIMENTATION (BATTERIE -> RASPBERRY PI 4)
+- Component : convertisseur abaisseur de tension (buck / step-down DC-DC) ou module d'alimentation USB-C stabilise 5V
+- Role : abaisser et reguler le courant/la tension issus de la batterie externe 20 000 mAh avant le Raspberry Pi 4 afin d'eviter les surtensions, la surchauffe ou d'endommager la carte.
+- Point technique : meme avec de l'USB-C, le Raspberry Pi 4 attend une alimentation 5V stable (et un courant suffisant, idealement 3A a 5A selon les peripheriques SSD + ecran + ventilateur 5V) ; ne pas brancher en direct un montage non regule ou une source inadaptee.
+- Integration dans le boitier : fixer le convertisseur au double face isolant ou sur un support PETG (jamais a nu sur une piste conductrice), garder les cables courts et verifier la temperature en charge avant de refermer la base.
