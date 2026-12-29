@@ -9,7 +9,7 @@
 ```openscad
 // ============================================================================
 // Projet : lucas-pc-VOTRE-PC (GitHub: clempjdm-prog/lucas-pc-VOTRE-PC)
-// Piece  : Chassis PC portable DIY - v4 (cuve creuse + cloisons + plots vis)
+// Piece  : Chassis PC portable DIY - v5 (Pi 4 a gauche, bordure clavier collee, ports logiques)
 // Materiau recommande : PETG
 // ============================================================================
 
@@ -18,28 +18,28 @@ PART = "assembly"; // "assembly" | "base" | "lid" | "hinge_pin"
 // --- Dimensions globales ---
 CASE_W   = 330;        // Largeur exterieure
 CASE_D   = 155;        // Profondeur exterieure
-FLOOR_T  = 3.0;        // Epaisseur du fond (cuve vide au-dessus)
-WALL_T   = 3.2;        // Epaisseur des parois externes
+FLOOR_T  = 3.0;        // Epaisseur du fond
+WALL_T   = 3.4;        // Epaisseur des parois externes
 CORNER_R = 8.0;        // Rayon d'arrondi
 
-// --- Base creuse + rebord fin pour clavier 65% ---
+// --- Base creuse + rebord clavier large, bas et colle au bord ---
 BASE_H     = 42.0;     // Hauteur totale de la base
-KB_LIP_H   = 3.5;      // Hauteur du rebord fin qui retient le clavier
-KB_LIP_T   = 2.2;      // Epaisseur fine de la levre / bordure clavier
-KB_W       = 306;      // Largeur du clavier 65%
-KB_D       = 112;      // Profondeur du clavier 65%
+KB_RIM_H   = 2.6;      // Rebord bas pour poser le clavier sans le bloquer
+KB_RIM_W   = 8.5;      // Bordure elargie (fusionnee sur le bord haut)
+KB_W       = 306;      // Largeur utile clavier 65%
+KB_D       = 112;      // Profondeur utile clavier 65%
 
-// --- Compartiments internes (cloisons basses, pas de remplissage) ---
-DIV_H      = 12.0;     // Hauteur des cloisons de separation
-DIV_T      = 2.0;      // Epaisseur des cloisons
-BAT_W      = 148;      // Zone batterie (gauche)
-PI_ZONE_W  = 96;       // Zone Raspberry Pi 4 (milieu)
-SSD_ZONE_W = 64;       // Zone SSD NVMe + adaptateur (droite)
+// --- Compartiments internes (gauche -> droite) ---
+PI_ZONE_W  = 96;       // 1. Raspberry Pi 4 (cote gauche, ports alignes)
+BAT_W      = 150;      // 2. Batterie externe (milieu)
+SSD_ZONE_W = 68;       // 3. SSD NVMe + adaptateur (droite)
+DIV_H      = 12.0;     // Hauteur cloisons basses
+DIV_T      = 2.0;      // Epaisseur cloisons
 
-// --- Vis (plots pleins + trous de vis) ---
-SCREW_OUT_R  = 3.2;    // Rayon plot de vis
-SCREW_HOLE_R = 1.25;   // Avant-trou (~M2.5 / autotaraudeuse PETG)
-POST_H       = 6.0;    // Hauteur plots de fixation
+// --- Vis Raspberry Pi 4 (demontage rapide) ---
+SCREW_OUT_R  = 3.2;
+SCREW_HOLE_R = 1.3;
+POST_H       = 6.0;
 
 // --- Capot ecran 5 pouces paysage (referme derriere, grosses bordures) ---
 LID_H        = 22.0;
@@ -112,67 +112,76 @@ module hinge_knuckles(is_base = true) {
     }
 }
 
-module side_ports_cutouts() {
-    z_port = 12;
-    // Gauche : alimentation USB-C + cable clavier
-    translate([-1, 34, z_port]) cube([WALL_T + 2, 16, 11]);
-    translate([-1, 68, z_port]) cube([WALL_T + 2, 18, 11]);
-    // Droite : USB 3.0 (SSD NVMe) + Micro-HDMI + Ethernet/Audio
-    translate([CASE_W - WALL_T - 1, 26, z_port]) cube([WALL_T + 2, 20, 12]);
-    translate([CASE_W - WALL_T - 1, 58, z_port]) cube([WALL_T + 2, 14, 10]);
-    translate([CASE_W - WALL_T - 1, 88, z_port]) cube([WALL_T + 2, 24, 15]);
+module ports_cutouts() {
+    z_port = 11;
+
+    // 1. COTE GAUCHE (zone Raspberry Pi 4 : ports importants)
+    // Alimentation USB-C
+    translate([-1, 32, z_port]) cube([WALL_T + 2, 16, 11]);
+    // 2x Micro-HDMI
+    translate([-1, 56, z_port]) cube([WALL_T + 2, 22, 10]);
+    // USB 3.0 / USB 2.0 (coté gauche)
+    translate([-1, 88, z_port]) cube([WALL_T + 2, 34, 15]);
+
+    // 2. AVANT (y = 0 : acces rapide USB / cable clavier)
+    translate([42, -1, z_port]) cube([22, WALL_T + 2, 13]);
+    translate([CASE_W - 72, -1, z_port]) cube([22, WALL_T + 2, 13]);
+
+    // 3. COTE DROIT (zone SSD NVMe : passage cable USB 3.0)
+    translate([CASE_W - WALL_T - 1, 64, z_port]) cube([WALL_T + 2, 22, 13]);
+
+    // 4. ARRIERE (ports moins prioritaires : Ethernet / audio, sous la charniere)
+    translate([36, CASE_D - WALL_T - 1, 6]) cube([24, WALL_T + 2, 13]);
+    translate([70, CASE_D - WALL_T - 1, 6]) cube([14, WALL_T + 2, 10]);
+}
+
+module keyboard_edge_collar() {
+    // Rebord colle et elargi sur tout le pourtour haut (pas de trait flottant)
+    inner_w = CASE_W - 2 * KB_RIM_W;
+    inner_d = CASE_D - 2 * KB_RIM_W;
+    translate([0, 0, BASE_H - KB_RIM_H])
+        difference() {
+            linear_extrude(height = KB_RIM_H)
+                rounded_rect_2d(CASE_W, CASE_D, CORNER_R);
+            translate([KB_RIM_W, KB_RIM_W, -0.5])
+                linear_extrude(height = KB_RIM_H + 1)
+                    rounded_rect_2d(inner_w, inner_d, max(2, CORNER_R - KB_RIM_W));
+        }
 }
 
 module base_chassis() {
+    x_pi  = WALL_T;
+    x_bat = x_pi + PI_ZONE_W;
+    x_ssd = x_bat + BAT_W;
+
     difference() {
         union() {
-            // Cuve principale vide (sans plateforme au-dessus)
-            hollow_shell(CASE_W, CASE_D, BASE_H - KB_LIP_H, WALL_T, FLOOR_T, CORNER_R);
-
-            // Rebord fin en haut pour poser/caler le clavier 65%
-            translate([(CASE_W - KB_W)/2 - KB_LIP_T, (CASE_D - KB_D)/2 - KB_LIP_T, BASE_H - KB_LIP_H])
-                hollow_shell(
-                    KB_W + 2*KB_LIP_T,
-                    KB_D + 2*KB_LIP_T,
-                    KB_LIP_H,
-                    KB_LIP_T,
-                    0,
-                    4
-                );
-
+            // Cuve principale creuse
+            hollow_shell(CASE_W, CASE_D, BASE_H - KB_RIM_H, WALL_T, FLOOR_T, CORNER_R);
+            // Bordure clavier large, basse et solidaire du bord
+            keyboard_edge_collar();
+            // Charniere PETG
             hinge_knuckles(true);
         }
 
-        // Encoches ports sur les cotes
-        side_ports_cutouts();
+        // Encoches ports logiques (gauche / avant / droite / arriere)
+        ports_cutouts();
 
-        // Aerations sous le fond (zone Raspberry Pi 4)
+        // Aerations sous le Raspberry Pi 4
         for (ix = [0 : 3])
             for (iy = [0 : 3])
-                translate([WALL_T + BAT_W + 18 + ix*9, 45 + iy*9, -1])
+                translate([24 + ix*9, 48 + iy*9, -1])
                     cylinder(h = FLOOR_T + 2, r = 2.2);
     }
 
-    // --- Petites cloisons basses de separation (Batterie / Carte mere / SSD) ---
-    inner_d = CASE_D - 2*WALL_T;
-    x_bat = WALL_T;
-    x_pi  = x_bat + BAT_W;
-    x_ssd = x_pi + PI_ZONE_W;
-
-    // Cloison entre Batterie et Raspberry Pi 4
-    translate([x_pi, WALL_T, FLOOR_T])
+    // --- Cloisons basses de separation (Pi 4 / Batterie / SSD) ---
+    inner_d = CASE_D - 2 * WALL_T;
+    translate([x_bat, WALL_T, FLOOR_T])
         cube([DIV_T, inner_d, DIV_H]);
-
-    // Cloison entre Raspberry Pi 4 et SSD NVMe
     translate([x_ssd, WALL_T, FLOOR_T])
         cube([DIV_T, inner_d, DIV_H]);
 
-    // --- Plots de vis (coins de cuve + entraxe Raspberry Pi 4 : 58 x 49 mm) ---
-    screw_post(14, 14, POST_H);
-    screw_post(CASE_W - 14, 14, POST_H);
-    screw_post(14, CASE_D - 14, POST_H);
-    screw_post(CASE_W - 14, CASE_D - 14, POST_H);
-
+    // --- 4 plots de vis Raspberry Pi 4 (entraxe 58 x 49 mm) ---
     pi_cx = x_pi + PI_ZONE_W / 2;
     pi_cy = CASE_D / 2;
     for (dx = [-29, 29])
