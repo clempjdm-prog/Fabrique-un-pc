@@ -1,9 +1,33 @@
-2. STOCKAGE (SSD NVMe 512 Go INTEGRE + SSD 256 Go INSTALLATEUR)
+2. STOCKAGE (SSD NVMe 512 Go OFFICIEL + SSD NVMe 256 Go INSTALLATEUR + MICRO SD RASPBERRY PI OS)
 
-- Nom : SSD M.2 NVMe 512 Go (interne / montage fixe) + SSD M.2 NVMe 256 Go (installateur) + Adaptateur boitier M.2 NVMe vers USB 3.0
-- Description : Le Raspberry Pi 4 n'a pas de port M.2 interne ; il faut donc un adaptateur USB 3.0 (chipset Realtek RTL9210B recommande) pour le brancher sur un port USB 3.0 bleu. Dans cette version, le SSD 256 Go sert uniquement de support d'installation pour Windows 11 ARM64 (WoR) et n'est pas repris dans le PC final une fois l'installation reussie. Le SSD 512 Go est celui qui reste dans la machine (note : un SSD NVMe M.2 standard ne se soude pas directement comme une puce sans PCB/adaptateur prevu pour cela ; en pratique, on le fixe en interne sur son adaptateur/pont USB 3.0 ou module dedie, pas en soudure directe sur la carte).
-- Note : 256 Go = installateur (non repris apres installation) | 512 Go = SSD interne final (mention "a souder" conservée selon ton cahier des charges, avec reserve technique ci-dessus).
+--- 2.1 SSD PRINCIPAL (OFFICIEL / STOCKAGE ET SYSTEME FINAL) ---
+- Nom : SSD M.2 NVMe 512 Go (montage fixe interne)
+- Description : C'est le SSD officiel qui reste dans le PC final et qui est utilise au quotidien. Comme le Raspberry Pi 4 n'a pas de port M.2 interne, il ne se soude pas directement sur la carte mere : il doit etre installe en interne via un adaptateur/boitier M.2 NVMe vers USB 3.0 (chipset Realtek RTL9210B recommande) branche sur un port USB 3.0 bleu.
 - Ou l'acheter :
-  * Cdiscount - Adaptateurs SSD M.2 NVMe vers USB 3.0 : https://www.cdiscount.com/informatique/r-adaptateur+ssd+m2+nvme+vers+usb.html
-  * E.Leclerc - Adaptateur cle/boitier USB 3.0 pour SSD M.2 NVMe (Kalea-Informatique) : https://www.e.leclerc/fp/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata-3760306791565
-  * Kalea-Informatique - Adaptateur USB 3.0 M.2 NVMe : https://www.kalea-informatique.com/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata.htm
+  - Cdiscount (SSD M.2 NVMe 512 Go) : https://www.cdiscount.com/informatique/ssd/r-ssd+m2+nvme+512+go.html
+  - Amazon France (SSD M.2 NVMe 512 Go) : https://www.amazon.fr/s?k=ssd+m2+nvme+512go
+  - LDLC (SSD M.2 NVMe 512 Go) : https://www.ldlc.com/informatique/pieces-informatique/disque-ssd/c4698/+fv1026-14677+fv137-11805.html
+
+--- 2.2 SSD INSTALLATEUR (SUPPORT ISO / WINDOWS 11 WoR) ---
+- Nom : SSD M.2 NVMe 256 Go (installateur)
+- Description : Ce SSD sert uniquement a stocker l'ISO de Windows 11 ARM64 et a preparer le systeme d'installation (WoR - Windows on Raspberry). Il n'est pas conserve dans le PC final une fois l'installation terminee sur le SSD de 512 Go.
+- Ou l'acheter :
+  - Cdiscount (SSD M.2 NVMe 256 Go) : https://www.cdiscount.com/informatique/ssd/r-ssd+m2+nvme+256+go.html
+  - Amazon France (SSD M.2 NVMe 256 Go) : https://www.amazon.fr/s?k=ssd+m2+nvme+256go
+  - LDLC (SSD M.2 NVMe 256 Go) : https://www.ldlc.com/informatique/pieces-informatique/disque-ssd/c4698/+fv1026-14677+fv137-10529.html
+
+--- 2.3 ADAPTATEUR NVMe VERS USB 3.0 (POUR LES SSD) ---
+- Nom : Adaptateur / boitier M.2 NVMe vers USB 3.0 (chipset Realtek RTL9210B recommande)
+- Description : Permet de brancher les SSD M.2 NVMe sur les ports USB 3.0 bleus du Raspberry Pi 4 (le Pi 4 ne disposant pas d'emplacement M.2 natif). Indispensable pour connecter le SSD 512 Go en interne et preparer le SSD 256 Go.
+- Ou l'acheter :
+  - Cdiscount - Adaptateurs SSD M.2 NVMe vers USB 3.0 : https://www.cdiscount.com/informatique/r-adaptateur+ssd+m2+nvme+vers+usb.html
+  - E.Leclerc - Adaptateur cle/boitier USB 3.0 pour SSD M.2 NVMe (Kalea-Informatique) : https://www.e.leclerc/fp/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata-3760306791565
+  - Kalea-Informatique - Adaptateur USB 3.0 M.2 NVMe : https://www.kalea-informatique.com/adaptateur-cle-boitier-usb-3-0-pour-tous-types-de-ssd-m-2-ngff-m2-type-pcie-nvme-et-m2-type-sata.htm
+
+--- 2.4 CARTE MICRO SD (POUR RASPBERRY PI OS) ---
+- Nom : Carte microSD 32 Go ou 64 Go (classe 10 / UHS-I / A1 ou A2 recommandee)
+- Description : Indispensable pour demarrer Raspberry Pi OS sur le Raspberry Pi 4 (8 Go RAM). Elle permet notamment de mettre a jour le bootloader (EEPROM), d'activer le demarrage sur USB et de preparer ou depanner le systeme facilement avant de basculer sur le SSD 512 Go.
+- Ou l'acheter :
+  - Amazon France (SanDisk microSD 64 Go A1/A2) : https://www.amazon.fr/s?k=carte+micro+sd+64+go+a1+sandisk
+  - Cdiscount (Cartes microSD 32 Go / 64 Go) : https://www.cdiscount.com/photo-numerique/carte-memoire/r-carte+micro+sd+64+go.html
+  - Kubii (Boutique officielle Raspberry Pi France - microSD) : https://www.kubii.com/fr/33-cartes-micro-sd
