@@ -6,10 +6,9 @@
 
 > Choisis la pièce à exporter en STL via la variable `PART` : `"assembly"`, `"base"`, `"lid"` ou `"hinge_pin"`.
 
-```openscad
 // ============================================================================
 // Projet : lucas-pc-VOTRE-PC (GitHub: clempjdm-prog/lucas-pc-VOTRE-PC)
-// Piece  : Chassis PC portable DIY - Raspberry Pi 4 + Ecran 5" (vraie taille) + Clavier 65%
+// Piece  : Chassis PC portable DIY - v3 (capot ferme + Lucas PC arriere + base profonde)
 // Materiau recommande : PETG
 // ============================================================================
 
@@ -17,28 +16,29 @@ PART = "assembly"; // "assembly" | "base" | "lid" | "hinge_pin"
 
 // --- Dimensions globales (meme empreinte base & ecran) ---
 CASE_W   = 330;        // Largeur exterieure
-CASE_D   = 155;        // Profondeur exterieure (alignee sur le capot ecran)
+CASE_D   = 155;        // Profondeur exterieure
 WALL     = 3.0;        // Epaisseur parois PETG
 CORNER_R = 8.0;        // Rayon d'arrondi
 
-// --- Base : bord large puis decrochement affiné pour clavier amovible ---
-BASE_H         = 30.0; // Hauteur totale de la base
-STEP_RIM_W     = 10.0; // Largeur du rebord large autour du clavier
-KB_POCKET_D    = 4.5;  // Profondeur du creux (paroi affinee sous le clavier)
-KB_W           = 306;  // Largeur logement clavier 65%
-KB_D           = 112;  // Profondeur logement clavier 65%
+// --- Base profonde (sans plaque vissée, clavier 65% amovible) ---
+BASE_H      = 44.0;    // Hauteur totale de la base (logement composants + decrochement)
+KB_POCKET_H = 5.0;     // Profondeur du creux/marche pour poser le clavier
+KB_W        = 306;     // Largeur logement clavier 65%
+KB_D        = 112;     // Profondeur logement clavier 65%
 
-// --- Compartiments internes (accessibles en retirant le clavier) ---
-BAT_W = 152; BAT_D = 76; BAT_H = 22;   // Batterie externe 20 000 mAh
-PI_W  = 88;  PI_D  = 58; PI_H  = 20;   // Raspberry Pi 4 Model B
-SSD_W = 110; SSD_D = 34; SSD_H = 14;   // Boitier SSD NVMe USB 3.0
+// --- Compartiments internes (sous le clavier) ---
+BAT_W = 152; BAT_D = 76; BAT_H = 24;   // Batterie externe 20 000 mAh
+PI_W  = 88;  PI_D  = 58; PI_H  = 22;   // Raspberry Pi 4 Model B
+SSD_W = 110; SSD_D = 34; SSD_H = 16;   // Boitier SSD NVMe USB 3.0
 
-// --- Capot ecran 5 pouces paysage (cotes reelles + grosses bordures) ---
-LID_H        = 18.0;   // Epaisseur capot (module 5" ~16 mm)
-MOD_W        = 145;    // Logement module 5" (ex. Touch Display 2 ~143.5 mm)
-MOD_D        = 94;     // Logement module 5" (ex. ~91.5 mm + jeu)
+// --- Capot ecran 5 pouces paysage (referme derriere, grosses bordures) ---
+LID_H        = 22.0;   // Epaisseur totale du capot
+BACK_WALL    = 3.2;    // Paroi pleine derriere l'ecran (pas de trou)
+MOD_W        = 145;    // Logement module 5" (ex. Touch Display 2)
+MOD_D        = 94;     // Logement module 5"
+MOD_DEPTH    = 15.5;   // Profondeur du logement (depuis la face avant)
 VIEW_W       = 112;    // Fenetre visible paysage (~110.5 mm actif)
-VIEW_D       = 66;     // Hauteur visible paysage (~62-65 mm actif)
+VIEW_D       = 66;     // Hauteur visible paysage
 
 // --- Charniere PETG ---
 HINGE_CLEARANCE = 0.45; // Jeu PETG
@@ -46,7 +46,7 @@ PIN_R           = 1.75; // Axe ~3.5 mm
 KNUCKLE_R       = 5.5;  // Rayon oreilles charniere
 KNUCKLE_COUNT   = 5;    // Nombre impair (3 base, 2 capot)
 
-// --- Marquage sous l'ecran ---
+// --- Marquage arriere (derriere l'ecran) ---
 LABEL_MAIN = "Lucas PC";
 LABEL_REPO = "clempjdm-prog/lucas-pc-VOTRE-PC";
 
@@ -91,14 +91,14 @@ module hinge_knuckles(is_base = true) {
 }
 
 module side_ports_cutouts() {
-    z_port = 11;
+    z_port = 12;
     // Cote gauche : alimentation USB-C + cable clavier
-    translate([-1, 34, z_port]) cube([WALL + 2, 16, 10]);
-    translate([-1, 68, z_port]) cube([WALL + 2, 18, 10]);
+    translate([-1, 34, z_port]) cube([WALL + 2, 16, 11]);
+    translate([-1, 68, z_port]) cube([WALL + 2, 18, 11]);
     // Cote droit : USB 3.0 (SSD NVMe) + Micro-HDMI + Ethernet/Audio
-    translate([CASE_W - WALL - 1, 26, z_port]) cube([WALL + 2, 20, 11]);
-    translate([CASE_W - WALL - 1, 58, z_port]) cube([WALL + 2, 14, 9]);
-    translate([CASE_W - WALL - 1, 88, z_port]) cube([WALL + 2, 24, 14]);
+    translate([CASE_W - WALL - 1, 26, z_port]) cube([WALL + 2, 20, 12]);
+    translate([CASE_W - WALL - 1, 58, z_port]) cube([WALL + 2, 14, 10]);
+    translate([CASE_W - WALL - 1, 88, z_port]) cube([WALL + 2, 24, 15]);
 }
 
 module base_chassis() {
@@ -108,29 +108,30 @@ module base_chassis() {
             hinge_knuckles(true);
         }
 
-        // Decrochement discret en haut : paroi plus fine pour poser le clavier amovible
-        translate([(CASE_W - KB_W)/2, (CASE_D - KB_D)/2, BASE_H - KB_POCKET_D])
-            rounded_box(KB_W, KB_D, KB_POCKET_D + 1, 4);
+        // Decrochement discret en haut pour poser le clavier 65% de facon amovible
+        translate([(CASE_W - KB_W)/2, (CASE_D - KB_D)/2, BASE_H - KB_POCKET_H])
+            rounded_box(KB_W, KB_D, KB_POCKET_H + 1, 4);
 
-        // Cavite interne sous le clavier (acces direct en retirant le clavier)
+        // Cavite interne profonde sous le clavier
         translate([WALL + 4, WALL + 6, WALL])
-            rounded_box(CASE_W - 2*(WALL + 4), CASE_D - 2*(WALL + 6), BASE_H - KB_POCKET_D - WALL - 2, 4);
+            rounded_box(CASE_W - 2*(WALL + 4), CASE_D - 2*(WALL + 6), BASE_H - KB_POCKET_H - WALL - 2, 4);
 
         // Encoches ports sur les cotes
         side_ports_cutouts();
 
-        // Grille ventilation sous le ventilateur
+        // Ventilation sous le ventilateur
         translate([CASE_W - 76, CASE_D/2 - 12, 0])
             vent_grid(4, 4, 9, 9, 2.2, WALL);
     }
 
-    // Cloisons basses de calage (n'empechent pas de retirer le clavier)
+    // Cloisons basses de calage (batterie / Raspberry Pi 4 / SSD NVMe)
+    inner_h = BASE_H - KB_POCKET_H - WALL - 4;
     translate([WALL + 6, WALL + 8, WALL]) {
-        cube([BAT_W, BAT_D, min(BAT_H, BASE_H - KB_POCKET_D - WALL - 4)]);
+        cube([BAT_W, BAT_D, min(BAT_H, inner_h)]);
         translate([BAT_W + 10, 0, 0])
-            cube([PI_W, PI_D, min(PI_H, BASE_H - KB_POCKET_D - WALL - 4)]);
+            cube([PI_W, PI_D, min(PI_H, inner_h)]);
         translate([BAT_W + 10, BAT_D + 8, 0])
-            cube([SSD_W, SSD_D, min(SSD_H, BASE_H - KB_POCKET_D - WALL - 4)]);
+            cube([SSD_W, SSD_D, min(SSD_H, inner_h)]);
     }
 }
 
@@ -141,36 +142,35 @@ module screen_lid() {
             hinge_knuckles(false);
         }
 
-        // Cavite arriere pour module 5" (grosses bordures autour)
-        translate([(CASE_W - MOD_W)/2, (CASE_D - MOD_D)/2, WALL])
-            cube([MOD_W, MOD_D, LID_H]);
+        // Fenetre avant (face ecran) : ne traverse PAS BACK_WALL
+        translate([(CASE_W - VIEW_W)/2, (CASE_D - VIEW_D)/2, -0.5])
+            cube([VIEW_W, VIEW_D, BACK_WALL + 0.5]);
 
-        // Fenetre visible paysage (vraie zone active 5")
-        translate([(CASE_W - VIEW_W)/2, (CASE_D - VIEW_D)/2, -1])
-            cube([VIEW_W, VIEW_D, WALL + 2]);
+        // Logement module 5" (pose depuis l'avant, arrete avant l'arriere)
+        translate([(CASE_W - MOD_W)/2, (CASE_D - MOD_D)/2, BACK_WALL])
+            cube([MOD_W, MOD_D, min(MOD_DEPTH, LID_H - BACK_WALL - 1.5)]);
     }
 
-    // Marquage "Lucas PC" entoure d'un cadre sous l'ecran
-    frame_w = 142;
-    frame_h = 26;
+    // Face arriere (derriere l'ecran) : "Lucas PC" entoure d'un cadre + trace GitHub
+    frame_w = 156;
+    frame_h = 30;
     fx = (CASE_W - frame_w) / 2;
-    fy = 8;
+    fy = (CASE_D - frame_h) / 2;
 
-    translate([fx, fy, 0]) {
+    translate([fx, fy, LID_H]) {
         difference() {
             cube([frame_w, frame_h, 1.4]);
-            translate([2.2, 2.2, -0.2])
-                cube([frame_w - 4.4, frame_h - 4.4, 1.8]);
+            translate([2.5, 2.5, -0.2])
+                cube([frame_w - 5.0, frame_h - 5.0, 1.8]);
         }
         translate([frame_w / 2, frame_h / 2, 0])
             linear_extrude(height = 1.4)
-                text(LABEL_MAIN, size = 11, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
+                text(LABEL_MAIN, size = 12.5, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
     }
 
-    // Trace discrete du depot GitHub
-    translate([CASE_W / 2, 3.5, 0])
+    translate([CASE_W / 2, 7, LID_H])
         linear_extrude(height = 0.8)
-            text(LABEL_REPO, size = 4.2, halign = "center", valign = "center", font = "Liberation Sans");
+            text(LABEL_REPO, size = 4.5, halign = "center", valign = "center", font = "Liberation Sans");
 }
 
 module hinge_pin() {
@@ -186,6 +186,6 @@ if (PART == "base") {
     hinge_pin();
 } else {
     base_chassis();
-    translate([0, CASE_D + 24, 0])
+    translate([0, CASE_D + 26, 0])
         screen_lid();
 }
