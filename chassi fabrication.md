@@ -9,7 +9,7 @@
 ```openscad
 // ============================================================================
 // Projet : lucas-pc-VOTRE-PC (GitHub: clempjdm-prog/lucas-pc-VOTRE-PC)
-// Piece  : Chassis PC portable DIY - v5 (Pi 4 a gauche, bordure clavier collee, ports logiques)
+// Piece  : Chassis PC portable DIY - v5.1 (bordures clavier + tige charniere)
 // Materiau recommande : PETG
 // ============================================================================
 
@@ -28,6 +28,9 @@ KB_RIM_H   = 2.6;      // Rebord bas pour poser le clavier sans le bloquer
 KB_RIM_W   = 8.5;      // Bordure elargie (fusionnee sur le bord haut)
 KB_W       = 306;      // Largeur utile clavier 65%
 KB_D       = 112;      // Profondeur utile clavier 65%
+KB_LEDGE_Z = BASE_H - 6.0; // Hauteur du rebord d'appui abaisse
+KB_LEDGE_W = 12.0;     // Largeur de la bordure elargie sur les cotes/avant
+KB_LEDGE_H = 3.2;      // Epaisseur de la bordure d'appui
 
 // --- Compartiments internes (gauche -> droite) ---
 PI_ZONE_W  = 96;       // 1. Raspberry Pi 4 (cote gauche, ports alignes)
@@ -149,6 +152,19 @@ module keyboard_edge_collar() {
         }
 }
 
+module keyboard_side_ledges() {
+    // Bordures elargies et abaissees collees aux parois pour poser le clavier
+    // Gauche
+    translate([WALL_T - 0.5, WALL_T, KB_LEDGE_Z])
+        cube([KB_LEDGE_W, CASE_D - 2 * WALL_T, KB_LEDGE_H]);
+    // Droite
+    translate([CASE_W - WALL_T - KB_LEDGE_W + 0.5, WALL_T, KB_LEDGE_Z])
+        cube([KB_LEDGE_W, CASE_D - 2 * WALL_T, KB_LEDGE_H]);
+    // Avant
+    translate([WALL_T, WALL_T - 0.5, KB_LEDGE_Z])
+        cube([CASE_W - 2 * WALL_T, KB_LEDGE_W, KB_LEDGE_H]);
+}
+
 module base_chassis() {
     x_pi  = WALL_T;
     x_bat = x_pi + PI_ZONE_W;
@@ -160,6 +176,8 @@ module base_chassis() {
             hollow_shell(CASE_W, CASE_D, BASE_H - KB_RIM_H, WALL_T, FLOOR_T, CORNER_R);
             // Bordure clavier large, basse et solidaire du bord
             keyboard_edge_collar();
+            // Appuis lateraux/avant elargis et abaisses
+            keyboard_side_ledges();
             // Charniere PETG
             hinge_knuckles(true);
         }
@@ -229,7 +247,9 @@ module screen_lid() {
 }
 
 module hinge_pin() {
-    cylinder(h = CASE_W + 12, r = PIN_R);
+    // Tige PETG longue sur toute la charniere (orientee a plat pour l'impression)
+    rotate([0, 90, 0])
+        cylinder(h = CASE_W + 14, r = PIN_R);
 }
 
 // --- Rendu ---
@@ -243,4 +263,7 @@ if (PART == "base") {
     base_chassis();
     translate([0, CASE_D + 26, 0])
         screen_lid();
+    // Apercu de la tige le long de la charniere
+    translate([-7, CASE_D + KNUCKLE_R - 1.5, BASE_H - KNUCKLE_R])
+        hinge_pin();
 }
