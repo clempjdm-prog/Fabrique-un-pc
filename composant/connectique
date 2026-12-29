@@ -1,10 +1,13 @@
-## 8. Connectique
 
-- **Description :** On utilise directement les ports intégrés au Raspberry Pi 4 Modèle B :
-  - 2x USB 3.0 (bleus — dont 1 utilisé pour le SSD NVMe)
-  - 2x USB 2.0 (clavier, tactile écran, etc.)
-  - 2x Micro-HDMI (dont 1 utilisé pour l'écran 5")
-  - 1x Port Ethernet Gigabit (RJ45)
-  - 1x Prise audio/vidéo jack 3,5 mm
-  - 1x Port USB-C (alimentation)
-  - Wi-Fi & Bluetooth intégrés
+CONNECTIQUE ET CABLES (A AJOUTER DANS COMPOSANTS)
+- Cable(s) USB pour l'ecran tactile 5 pouces :
+  * 1x cable USB (alimentation / tactile selon le module 5" paysage)
+  * 1x cable video / adaptateur adapte au module 5" (ou cable coude pour passer sans forcer)
+- Cables d'alimentation ("jus") batterie -> convertisseur -> Raspberry Pi 4 :
+  * 1x cable USB-C (sortie batterie externe 20 000 mAh vers l'entree du convertisseur)
+  * 1x cable / faisceau d'alimentation court et de bonne section (sortie 5V du convertisseur vers l'alimentation du Raspberry Pi 4)
+- Autres liaisons internes / externes :
+  * 1x cable USB 3.0 (SSD NVMe 256 Go + adaptateur -> Raspberry Pi 4)
+  * 1x cable clavier compact 65% AZERTY
+  * 1x alimentation / branchement du ventilateur 5V
+- Conseil montage : preferer des connecteurs coudes a 90 degres et verifier que les cables ne tirent pas sur le trou de la base ni sur la decoupe de la trappe "Lucas PC".
