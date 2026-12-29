@@ -1,0 +1,317 @@
+name: 🎬 Générer le tutoriel vidéo Lucas PC
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-video:
+    name: Création vidéo MP4 1080p
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 45
+
+    env:
+      SCAD_FILE: "lucas-pc.scad"
+      OUTPUT_VIDEO: "lucas-pc-tuto.mp4"
+      WIDTH: "1920"
+      HEIGHT: "1080"
+      FPS: "30"
+      SLIDE_DURATION: "5"
+
+    steps:
+      - name: 📥 Télécharger le dépôt
+        uses: actions/checkout@v4
+
+      - name: 🛠️ Installer les logiciels
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            openscad \
+            ffmpeg \
+            python3-pil \
+            xvfb \
+            fonts-dejavu-core
+
+      - name: 📁 Préparer les dossiers
+        run: |
+          mkdir -p renders slides video
+
+      - name: 🔍 Vérifier le fichier OpenSCAD
+        run: |
+          if [ ! -f "$SCAD_FILE" ]; then
+            echo "ERREUR : fichier OpenSCAD introuvable : $SCAD_FILE"
+            exit 1
+          fi
+
+      - name: 🧱 Générer les images OpenSCAD
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          render() {
+            local part="$1"
+            local angle="$2"
+            local camera="$3"
+
+            echo "Rendu : $part / $angle"
+
+            xvfb-run -a openscad \
+              -o "renders/${part}_${angle}.png" \
+              -D "PART=\"${part}\"" \
+              --imgsize="${WIDTH},${HEIGHT}" \
+              --camera="$camera" \
+              --projection=perspective \
+              --autocenter \
+              --viewall \
+              --colorscheme=Tomorrow \
+              "$SCAD_FILE"
+          }
+
+          render assembly iso "55,0,25,65,0,35,700"
+          render assembly top "0,0,0,0,0,0,700"
+
+          render base iso "55,0,25,65,0,35,700"
+          render base top "0,0,0,0,0,0,700"
+
+          render lid iso "55,0,25,65,0,35,700"
+          render lid top "0,0,0,0,0,0,700"
+
+          render back_cover iso "55,0,25,65,0,35,700"
+          render back_cover top "0,0,0,0,0,0,700"
+
+          render hinge_pin iso "55,0,25,65,0,35,700"
+
+      - name: 📝 Ajouter les textes français
+        shell: bash
+        run: |
+          cat > /tmp/create_slides.py <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          import os
+
+          W, H = 1920, 1080
+
+          slides = [
+              (
+                  "assembly_iso",
+                  "LUCAS PC",
+                  "Présentation du PC portable DIY sous Windows 11 ARM64"
+              ),
+              (
+                  "assembly_top",
+                  "Présentation générale",
+                  "Découvrez le boîtier et les éléments de Lucas PC."
+              ),
+              (
+                  "base_iso",
+                  "Étape 1 : préparer la base",
+                  "Repérez les compartiments du Raspberry Pi 4, de la batterie et du SSD."
+              ),
+              (
+                  "base_top",
+                  "Étape 2 : installer les composants",
+                  "Pi 4 8 Go, batterie 20 000 mAh, abaisseur 5 V et SSD NVMe 512 Go."
+              ),
+              (
+                  "lid_iso",
+                  "Étape 3 : préparer l'écran",
+                  "Positionnez l'écran tactile 5 pouces en mode paysage."
+              ),
+              (
+                  "lid_top",
+                  "Étape 4 : fixer l'écran",
+                  "Utilisez les quatre points de fixation prévus dans le capot."
+              ),
+              (
+                  "hinge_pin_iso",
+                  "Étape 5 : assembler la charnière",
+                  "Alignez le capot et insérez la tige PETG sans forcer."
+              ),
+              (
+                  "back_cover_iso",
+                  "Étape 6 : installer la trappe",
+                  "Placez les câbles dans les passages prévus avant fermeture."
+              ),
+              (
+                  "back_cover_top",
+                  "Étape 7 : vérifier le montage",
+                  "Contrôlez les branchements et le passage du câble extérieur."
+              ),
+              (
+                  "assembly_iso",
+                  "Étape 8 : installer Windows",
+                  "Préparez un support de 256 Go avec WoR pour Windows 11 ARM64."
+              ),
+              (
+                  "assembly_top",
+                  "ATTENTION : sécurité",
+                  "Boîtier PETG non étanche : évitez pluie, humidité et surchauffe."
+              ),
+              (
+                  "assembly_iso",
+                  "Lucas PC : tutoriel terminé",
+                  "Vérifiez l'alimentation, le refroidissement et les fixations."
+              )
+          ]
+
+          os.makedirs("slides", exist_ok=True)
+
+          font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+          bold_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+          title_font = ImageFont.truetype(bold_path, 52)
+          body_font = ImageFont.truetype(font_path, 30)
+          badge_font = ImageFont.truetype(bold_path, 25)
+
+          for index, (source, title, description) in enumerate(slides):
+              path = f"renders/{source}.png"
+              image = Image.open(path).convert("RGB")
+              image = image.resize((W, H))
+
+              overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+              draw = ImageDraw.Draw(overlay)
+
+              draw.rectangle(
+                  (0, 815, W, H),
+                  fill=(10, 20, 36, 235)
+              )
+
+              draw.rectangle(
+                  (0, 815, 14, H),
+                  fill=(0, 190, 255, 255)
+              )
+
+              draw.text(
+                  (70, 840),
+                  title,
+                  font=title_font,
+                  fill="white"
+              )
+
+              draw.text(
+                  (70, 930),
+                  description,
+                  font=body_font,
+                  fill=(220, 235, 245)
+              )
+
+              draw.text(
+                  (W - 200, 845),
+                  f"{index + 1:02d}/{len(slides):02d}",
+                  font=badge_font,
+                  fill=(0, 190, 255)
+              )
+
+              image = Image.alpha_composite(
+                  image.convert("RGBA"),
+                  overlay
+              ).convert("RGB")
+
+              output = f"slides/slide_{index:03d}.png"
+              image.save(output, optimize=True)
+
+              print(f"Créé : {output}")
+
+          PY
+
+          python3 /tmp/create_slides.py
+
+      - name: 🎞️ Créer la vidéo avec transitions
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p video
+
+          for image in slides/slide_*.png; do
+            name=$(basename "$image" .png)
+
+            ffmpeg -y \
+              -loop 1 \
+              -framerate "$FPS" \
+              -i "$image" \
+              -t "$SLIDE_DURATION" \
+              -vf "format=yuv420p" \
+              -c:v libx264 \
+              -preset veryfast \
+              -crf 20 \
+              -r "$FPS" \
+              "video/${name}.mp4"
+          done
+
+          python3 - <<'PY'
+          import glob
+          import subprocess
+
+          clips = sorted(glob.glob("video/slide_*.mp4"))
+
+          if not clips:
+              raise SystemExit("Aucune vidéo intermédiaire trouvée.")
+
+          duration = 5.0
+          transition = 0.5
+
+          command = ["ffmpeg", "-y"]
+
+          for clip in clips:
+              command.extend(["-i", clip])
+
+          filters = []
+
+          for i in range(len(clips)):
+              filters.append(
+                  f"[{i}:v]settb=AVTB,setpts=PTS-STARTPTS,"
+                  f"format=yuv420p[v{i}]"
+              )
+
+          current = "v0"
+
+          for i in range(1, len(clips)):
+              output = f"x{i}"
+              offset = i * (duration - transition)
+              filters.append(
+                  f"[{current}][v{i}]xfade="
+                  f"transition=fade:"
+                  f"duration={transition}:"
+                  f"offset={offset:.3f}[{output}]"
+              )
+              current = output
+
+          command.extend([
+              "-filter_complex", ";".join(filters),
+              "-map", f"[{current}]",
+              "-c:v", "libx264",
+              "-preset", "veryfast",
+              "-crf", "20",
+              "-pix_fmt", "yuv420p",
+              "-r", "30",
+              "-movflags", "+faststart",
+              "lucas-pc-tuto.mp4"
+          ])
+
+          subprocess.run(command, check=True)
+          PY
+
+      - name: ✅ Vérifier la vidéo finale
+        run: |
+          test -s "$OUTPUT_VIDEO"
+
+          ffprobe -v error \
+            -show_entries stream=width,height,codec_name \
+            -of default=noprint_wrappers=1 \
+            "$OUTPUT_VIDEO"
+
+          ls -lh "$OUTPUT_VIDEO"
+
+      - name: 📦 Publier la vidéo téléchargeable
+        uses: actions/upload-artifact@v4
+        with:
+          name: lucas-pc-video-tutoriel
+          path: lucas-pc-tuto.mp4
+          if-no-files-found: error
+          retention-days: 30
