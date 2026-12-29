@@ -1,5 +1,10 @@
-NOUVEAU COMPOSANT : CONVERTISSEUR D'ALIMENTATION (BATTERIE -> RASPBERRY PI 4)
-- Component : convertisseur abaisseur de tension (buck / step-down DC-DC) ou module d'alimentation USB-C stabilise 5V
-- Role : abaisser et reguler le courant/la tension issus de la batterie externe 20 000 mAh avant le Raspberry Pi 4 afin d'eviter les surtensions, la surchauffe ou d'endommager la carte.
-- Point technique : meme avec de l'USB-C, le Raspberry Pi 4 attend une alimentation 5V stable (et un courant suffisant, idealement 3A a 5A selon les peripheriques SSD + ecran + ventilateur 5V) ; ne pas brancher en direct un montage non regule ou une source inadaptee.
-- Integration dans le boitier : fixer le convertisseur au double face isolant ou sur un support PETG (jamais a nu sur une piste conductrice), garder les cables courts et verifier la temperature en charge avant de refermer la base.
+NOM DU COMPOSANT
+Convertisseur abaisseur DC/DC 5V (buck converter USB-C / Raspberry Pi 4)
+
+DESCRIPTION
+Module de regulation qui abaisse et stabilise la tension vers 5V (environ 3A pour un Raspberry Pi 4) afin d'eviter les surtensions, la chauffe inutile et les degats sur la carte. A noter : avec une batterie externe USB-C standard, la negociation USB se fait deja en 5V ; ce module est surtout utile si tu cables une source DC plus haute ou un montage interne dedie (verifier la polarite et la dissipation thermique avant fermeture).
+
+LIENS D'ACHAT
+- HackSpark (Alimentation USB-C 5V 3A abaisseur DC/DC) : https://hackspark.fr/fr/puissance-et-energie/2565-8-55v-dc-5v-3a-type-c-usb-pour-raspberry-pi-4-alimentation.html
+- Leroy Merlin (Convertisseur abaisseur USB-C DC vers 5V 3A) : https://www.leroymerlin.fr/produits/1-piece-convertisseur-abaisseur-usb-c-dc-12v-a-5v-3a-interface-de-type-c-module-buck-etanche-25w-adaptateur-alimentation-compatible-avec-raspberry-66193826.html
+- LDLC.pro (Alimentation secteur USB-C 5V 3A Raspberry Pi) : https://www.ldlc.pro/fiche/PB00273949.html
