@@ -1,0 +1,8 @@
+## 9. Câbles
+
+- **1x Câble Micro-HDMI vers HDMI** (court, 15 à 30 cm idéalement) : relie le port Micro-HDMI du Raspberry Pi 4 à l'entrée HDMI de l'écran 5 pouces.
+- **1x Câble USB-A vers USB-C (ou Micro-USB selon l'écran)** : transmet le tactile de l'écran vers un port USB du Raspberry Pi 4.
+- **1x Câble USB-A vers USB-C (alimentation 3A)** : relie la batterie externe au port d'alimentation USB-C du Raspberry Pi 4.
+- **1x Câble USB-A vers USB-C** : pour recharger la batterie externe.
+- **1x Câble USB 3.0 court** : relie l'adaptateur du SSD NVMe à l'un des ports USB 3.0 bleus du Raspberry Pi 4 (souvent inclus avec l'adaptateur).
+- **1x Câble clavier** (si clavier filaire USB) : relie le clavier à un port USB 2.0 du Raspberry Pi 4.
