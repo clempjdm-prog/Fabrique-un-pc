@@ -1,0 +1,10 @@
+## 8. Connectique
+
+- **Description :** On utilise directement les ports intégrés au Raspberry Pi 4 Modèle B :
+  - 2x USB 3.0 (bleus — dont 1 utilisé pour le SSD NVMe)
+  - 2x USB 2.0 (clavier, tactile écran, etc.)
+  - 2x Micro-HDMI (dont 1 utilisé pour l'écran 5")
+  - 1x Port Ethernet Gigabit (RJ45)
+  - 1x Prise audio/vidéo jack 3,5 mm
+  - 1x Port USB-C (alimentation)
+  - Wi-Fi & Bluetooth intégrés
